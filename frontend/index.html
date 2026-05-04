@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Algorithm Visualizer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- D3 v7. Pinned to a specific minor for reproducibility. -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Algorithm Visualizer</h1>
+    <span id="status" class="status disconnected">disconnected</span>
+  </header>
+
+  <main>
+    <aside id="controls">
+      <fieldset>
+        <legend>Algorithm</legend>
+        <label>
+          <select id="algo-select">
+            <option value="bubble_sort">Bubble Sort (sorting)</option>
+            <option value="bfs">BFS (graph)</option>
+            <option value="bst_insert">BST Insert (tree)</option>
+          </select>
+        </label>
+        <label>
+          Params (JSON)
+          <textarea id="algo-params" rows="4">{}</textarea>
+        </label>
+        <button id="btn-start">Start</button>
+        <button id="btn-stop">Stop</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Playback</legend>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-resume">Resume</button>
+        <button id="btn-step">Step</button>
+        <label>
+          Speed <span id="speed-label">1.00x</span>
+          <input id="speed" type="range" min="0.1" max="5" step="0.1" value="1" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Diagnostics</legend>
+        <div>queue: <span id="qlen">0</span></div>
+        <div>seq: <span id="seq">0</span></div>
+        <div>last: <span id="last-type">-</span></div>
+      </fieldset>
+    </aside>
+
+    <section id="stage">
+      <svg id="canvas" width="900" height="600"></svg>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

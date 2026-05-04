@@ -1,0 +1,79 @@
+:root {
+  --bg: #11151c;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --warn: #d29922;
+  --good: #3fb950;
+  --bad: #f85149;
+  --panel: #161b22;
+  --border: #30363d;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: -apple-system, system-ui, Segoe UI, sans-serif;
+  display: flex; flex-direction: column;
+}
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+
+.status { font-size: 12px; padding: 3px 8px; border-radius: 10px; }
+.status.connected    { background: var(--good);  color: #07140a; }
+.status.disconnected { background: var(--bad);   color: #1a0707; }
+.status.connecting   { background: var(--warn);  color: #1a1607; }
+
+main { flex: 1; display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+
+#controls {
+  border-right: 1px solid var(--border); padding: 14px;
+  overflow-y: auto; background: var(--panel);
+}
+fieldset { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 14px; }
+legend { padding: 0 6px; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+label  { display: block; margin: 8px 0; font-size: 13px; color: var(--muted); }
+select, textarea, input[type="range"] {
+  width: 100%; background: var(--bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 4px; padding: 6px;
+  font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+}
+textarea { resize: vertical; }
+button {
+  margin: 4px 4px 4px 0; padding: 6px 10px;
+  background: var(--bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+
+#stage { padding: 16px; overflow: auto; }
+#canvas { background: #0d1117; border: 1px solid var(--border); border-radius: 6px; display: block; }
+
+/* Visualizer-specific styles -------------------------------------------- */
+/* Sorting */
+.bar           { fill: #4f8cc9; }
+.bar.compare   { fill: var(--warn); }
+.bar.swap      { fill: var(--bad); }
+.bar.sorted    { fill: var(--good); }
+
+/* Graph */
+.node circle   { fill: #4f8cc9; stroke: #0d1117; stroke-width: 1.5px; }
+.node.discovered circle { fill: var(--warn); }
+.node.visited circle    { fill: var(--good); }
+.node.frontier circle   { fill: var(--accent); }
+.node text     { font-size: 10px; fill: var(--fg); pointer-events: none; }
+.link          { stroke: #444c56; stroke-width: 1.2px; }
+.link.active   { stroke: var(--warn); stroke-width: 2.5px; }
+
+/* Tree */
+.tree-link     { stroke: #444c56; stroke-width: 1.5px; fill: none; }
+.tree-node circle { fill: #4f8cc9; stroke: #0d1117; stroke-width: 1.5px; }
+.tree-node.compare circle { fill: var(--warn); }
+.tree-node.inserted circle { fill: var(--good); }
+.tree-node text { font-size: 11px; fill: var(--fg); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
